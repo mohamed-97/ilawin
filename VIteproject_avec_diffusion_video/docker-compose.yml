@@ -1,0 +1,32 @@
+# version: '3.8'  # Déprécié dans les versions récentes de Docker Compose
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:81"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    # Uncomment if you want to proxy to backend
+    # depends_on:
+    #   - backend
+    # networks:
+    #   - app-network
+
+  # Uncomment and configure if you want to run backend in the same compose
+  # backend:
+  #   image: your-backend-image:latest
+  #   ports:
+  #     - "5000:5000"
+  #   environment:
+  #     - FLASK_ENV=production
+  #   networks:
+  #     - app-network
+
+# networks:
+#   app-network:
+#     driver: bridge
+
